@@ -1,8 +1,0 @@
-[
-{
-  "directory": "/home/ruter/mineswaper/build/_deps/sheenbidi-build",
-  "command": "/usr/bin/cc -DSB_CONFIG_UNITY -I/home/ruter/mineswaper/build/_deps/sheenbidi-src/Headers -I/home/ruter/mineswaper/build/_deps/sheenbidi-src/Source -w -o CMakeFiles/SheenBidi.dir/Source/SheenBidi.c.o -c /home/ruter/mineswaper/build/_deps/sheenbidi-src/Source/SheenBidi.c",
-  "file": "/home/ruter/mineswaper/build/_deps/sheenbidi-src/Source/SheenBidi.c",
-  "output": "_deps/sheenbidi-build/CMakeFiles/SheenBidi.dir/Source/SheenBidi.c.o"
-}
-]

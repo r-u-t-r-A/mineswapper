@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/ruter/mineswaper
+CMAKE_SOURCE_DIR = /home/ruter/Documents/mineswaper
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/ruter/mineswaper/build
+CMAKE_BINARY_DIR = /home/ruter/Documents/mineswaper/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/main.dir/depend.make
@@ -73,45 +73,47 @@ CMakeFiles/main.dir/codegen:
 .PHONY : CMakeFiles/main.dir/codegen
 
 CMakeFiles/main.dir/src/main.cpp.o: CMakeFiles/main.dir/flags.make
-CMakeFiles/main.dir/src/main.cpp.o: /home/ruter/mineswaper/src/main.cpp
+CMakeFiles/main.dir/src/main.cpp.o: /home/ruter/Documents/mineswaper/src/main.cpp
 CMakeFiles/main.dir/src/main.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ruter/mineswaper/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/main.dir/src/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/main.cpp.o -MF CMakeFiles/main.dir/src/main.cpp.o.d -o CMakeFiles/main.dir/src/main.cpp.o -c /home/ruter/mineswaper/src/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ruter/Documents/mineswaper/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/main.dir/src/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/main.cpp.o -MF CMakeFiles/main.dir/src/main.cpp.o.d -o CMakeFiles/main.dir/src/main.cpp.o -c /home/ruter/Documents/mineswaper/src/main.cpp
 
 CMakeFiles/main.dir/src/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main.dir/src/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ruter/mineswaper/src/main.cpp > CMakeFiles/main.dir/src/main.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ruter/Documents/mineswaper/src/main.cpp > CMakeFiles/main.dir/src/main.cpp.i
 
 CMakeFiles/main.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ruter/mineswaper/src/main.cpp -o CMakeFiles/main.dir/src/main.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ruter/Documents/mineswaper/src/main.cpp -o CMakeFiles/main.dir/src/main.cpp.s
+
+CMakeFiles/main.dir/src/board.cpp.o: CMakeFiles/main.dir/flags.make
+CMakeFiles/main.dir/src/board.cpp.o: /home/ruter/Documents/mineswaper/src/board.cpp
+CMakeFiles/main.dir/src/board.cpp.o: CMakeFiles/main.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/ruter/Documents/mineswaper/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/main.dir/src/board.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/main.dir/src/board.cpp.o -MF CMakeFiles/main.dir/src/board.cpp.o.d -o CMakeFiles/main.dir/src/board.cpp.o -c /home/ruter/Documents/mineswaper/src/board.cpp
+
+CMakeFiles/main.dir/src/board.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/main.dir/src/board.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ruter/Documents/mineswaper/src/board.cpp > CMakeFiles/main.dir/src/board.cpp.i
+
+CMakeFiles/main.dir/src/board.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/main.dir/src/board.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ruter/Documents/mineswaper/src/board.cpp -o CMakeFiles/main.dir/src/board.cpp.s
 
 # Object files for target main
 main_OBJECTS = \
-"CMakeFiles/main.dir/src/main.cpp.o"
+"CMakeFiles/main.dir/src/main.cpp.o" \
+"CMakeFiles/main.dir/src/board.cpp.o"
 
 # External object files for target main
 main_EXTERNAL_OBJECTS =
 
 bin/main: CMakeFiles/main.dir/src/main.cpp.o
+bin/main: CMakeFiles/main.dir/src/board.cpp.o
 bin/main: CMakeFiles/main.dir/build.make
 bin/main: CMakeFiles/main.dir/compiler_depend.ts
-bin/main: _deps/sfml-build/lib/libsfml-graphics.a
-bin/main: _deps/sfml-build/lib/libsfml-window.a
-bin/main: /usr/lib64/libXrandr.so
-bin/main: /usr/lib64/libXcursor.so
-bin/main: /usr/lib64/libXrender.so
-bin/main: /usr/lib64/libXfixes.so
-bin/main: /usr/lib64/libXi.so
-bin/main: /usr/lib64/libXext.so
-bin/main: /usr/lib64/libX11.so
-bin/main: _deps/sfml-build/lib/libsfml-system.a
-bin/main: /usr/lib64/libGL.so
-bin/main: /usr/lib64/libudev.so
-bin/main: /usr/lib64/libfreetype.so
-bin/main: /usr/lib64/libharfbuzz.so
 bin/main: CMakeFiles/main.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/ruter/mineswaper/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable bin/main"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/ruter/Documents/mineswaper/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable bin/main"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/main.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -123,6 +125,6 @@ CMakeFiles/main.dir/clean:
 .PHONY : CMakeFiles/main.dir/clean
 
 CMakeFiles/main.dir/depend:
-	cd /home/ruter/mineswaper/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/ruter/mineswaper /home/ruter/mineswaper /home/ruter/mineswaper/build /home/ruter/mineswaper/build /home/ruter/mineswaper/build/CMakeFiles/main.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/ruter/Documents/mineswaper/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/ruter/Documents/mineswaper /home/ruter/Documents/mineswaper /home/ruter/Documents/mineswaper/build /home/ruter/Documents/mineswaper/build /home/ruter/Documents/mineswaper/build/CMakeFiles/main.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/main.dir/depend
 
