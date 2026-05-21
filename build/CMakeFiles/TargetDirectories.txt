@@ -1,3 +1,0 @@
-/home/ruter/Documents/mineswaper/build/CMakeFiles/main.dir
-/home/ruter/Documents/mineswaper/build/CMakeFiles/edit_cache.dir
-/home/ruter/Documents/mineswaper/build/CMakeFiles/rebuild_cache.dir
