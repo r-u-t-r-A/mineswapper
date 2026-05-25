@@ -3,12 +3,14 @@
 
 #include <vector>
 #include <string>   
+#include <iostream>
 
 enum class LEVEL 
 {
     EASY,
     MEDIUM,
-    HARD
+    HARD,
+    DEBUG
 };
 
 struct Field
@@ -24,8 +26,11 @@ class MinesweeperBoard
     int height;
     Field board[100][100];
     void clearBoard();
+    void plantMines(LEVEL level);
 public:
     MinesweeperBoard();
+    MinesweeperBoard(int width, int height, LEVEL level);
+    void debug_display() const;
 };
 
 #endif // BOARD_H
