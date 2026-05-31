@@ -22,6 +22,76 @@ MinesweeperBoard::MinesweeperBoard(int width, int height, LEVEL level)
     
 }
 
+int MinesweeperBoard::getWidth() const 
+{
+    return width;
+}
+
+int MinesweeperBoard::getHeight() const 
+{
+    return height;
+}
+
+int MinesweeperBoard::getMineCount() const 
+{
+    return mineCount;
+}
+
+int MinesweeperBoard::countMines(int row, int col) const 
+{
+    int count = 0;
+    for (int i = -1; i <= 1; ++i) 
+    {
+        for (int j = -1; j <= 1; ++j) 
+        {
+            int newRow = row + i;
+            int newCol = col + j;
+
+            if (newRow >= 0 && newRow < height && newCol >= 0 && newCol < width) 
+            {
+                if (board[newRow][newCol].hasMine) 
+                {
+                    count++;
+                }
+            }
+        }
+    }
+    return count;
+}
+
+bool MinesweeperBoard::hasFlag(int row, int col) const 
+{
+    return board[row][col].hasFlag;
+}
+
+void MinesweeperBoard::toggleFlag(int row, int col) 
+{
+    if (!board[row][col].isRevealed) 
+    {
+        board[row][col].hasFlag = !board[row][col].hasFlag;
+    }
+}
+
+void MinesweeperBoard::revealField(int row, int col) 
+{
+
+}
+
+bool MinesweeperBoard::isRevealed(int row, int col) const 
+{
+    return board[row][col].isRevealed;
+}
+
+GameState MinesweeperBoard::getGameState() const 
+{
+    
+}
+
+char MinesweeperBoard::getFieldInfo(int row, int col) const 
+{
+
+}
+
 void MinesweeperBoard::clearBoard() 
 {
     for (int i = 0; i < height; ++i) 
@@ -104,30 +174,25 @@ void MinesweeperBoard::debug_display() const
 
 void MinesweeperBoard::plantMines(LEVEL level) 
 {
-    int mineCount;
     bool debug_flag = false;
     switch (level) 
     {
         case LEVEL::EASY:
     
             mineCount = std::round((width * height) / 10.0); // 10% mines
-            std::cout << "Planting " << mineCount << " mines for EASY level." << std::endl;
             debug_flag = false;
             break;
         case LEVEL::MEDIUM:
             mineCount = std::round((width * height) / 5.0); // 20% mines
-            std::cout << "Planting " << mineCount << " mines for MEDIUM level." << std::endl;
             debug_flag = false;
             break;
         case LEVEL::HARD:
             mineCount = std::round((width * height) / 3.3333); // 30% mines
-            std::cout << "Planting " << mineCount << " mines for HARD level." << std::endl;
             debug_flag = false;
             break;
         case LEVEL::DEBUG:
             mineCount = 0;
             debug_flag = true;
-            std::cout << "DEBUG level selected. Custom pattern" << std::endl;
             break;
         default:
             mineCount = 0;
