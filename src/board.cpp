@@ -18,8 +18,14 @@ MinesweeperBoard::MinesweeperBoard(int width, int height, LEVEL level)
     this->width = width;
     this->height = height;
     clearBoard();
+    currentLevel = level;
     plantMines(level);
-    
+    gameState = GameState::RUNNING;
+}
+
+bool MinesweeperBoard::isValidPosition(int row, int col) const 
+{
+    return row >= 0 && row < height && col >= 0 && col < width;
 }
 
 int MinesweeperBoard::getWidth() const 
@@ -39,11 +45,13 @@ int MinesweeperBoard::getMineCount() const
 
 int MinesweeperBoard::countMines(int row, int col) const 
 {
+    //count mines in the 8 surrounding fields
     int count = 0;
     for (int i = -1; i <= 1; ++i) 
     {
         for (int j = -1; j <= 1; ++j) 
         {
+            if (i == 0 && j == 0) continue; // Skip the current field
             int newRow = row + i;
             int newCol = col + j;
 
@@ -61,12 +69,22 @@ int MinesweeperBoard::countMines(int row, int col) const
 
 bool MinesweeperBoard::hasFlag(int row, int col) const 
 {
-    return board[row][col].hasFlag;
+    if (isValidPosition(row, col)) 
+    {
+        if (board[row][col].isRevealed) 
+        {
+            return false; // Can't have a flag on a revealed field
+        } 
+        return board[row][col].hasFlag; 
+  
+    }
+    return false; // Out of bounds
+    
 }
 
 void MinesweeperBoard::toggleFlag(int row, int col) 
 {
-    if (!board[row][col].isRevealed) 
+    if (isValidPosition(row, col) && !board[row][col].isRevealed && getGameState() == GameState::RUNNING)
     {
         board[row][col].hasFlag = !board[row][col].hasFlag;
     }
@@ -74,7 +92,44 @@ void MinesweeperBoard::toggleFlag(int row, int col)
 
 void MinesweeperBoard::revealField(int row, int col) 
 {
+    if (isValidPosition(row, col) && getGameState() == GameState::RUNNING)
+    {
+        if (!board[row][col].isRevealed && !board[row][col].hasFlag)
+        {
+            actionCount++;
+            board[row][col].isRevealed = true;
+            if (board[row][col].hasMine && actionCount == 0 && currentLevel != LEVEL::DEBUG) 
+            {
+                //if first move reveals a mine, move the mine to a random location
+                MoveMineRandomly(row, col);
+                return;
+            }
+            if (board[row][col].hasMine) 
+            {
+                gameState = GameState::FINISHED_LOSS;
+                return;
+            }
+            if (countMines(row, col) == 0) 
+            {
+                // Recursively reveal surrounding fields if there are no adjacent mines
+                for (int i = -1; i <= 1; ++i) 
+                {
+                    for (int j = -1; j <= 1; ++j) 
+                    {
+                        if (i == 0 && j == 0) continue; // Skip the current field
+                        int newRow = row + i;
+                        int newCol = col + j;
 
+                        if (isValidPosition(newRow, newCol)) 
+                        {
+                            revealField(newRow, newCol);
+                        }
+                    }
+                }
+            }
+        }
+       
+    }
 }
 
 bool MinesweeperBoard::isRevealed(int row, int col) const 
@@ -84,12 +139,33 @@ bool MinesweeperBoard::isRevealed(int row, int col) const
 
 GameState MinesweeperBoard::getGameState() const 
 {
-    
+   return gameState;
 }
 
 char MinesweeperBoard::getFieldInfo(int row, int col) const 
 {
+    if (!isValidPosition(row, col)) 
+    {
+        return '#';
+    }
 
+    const Field &field = board[row][col];
+    if (!field.isRevealed) 
+    {
+        return field.hasFlag ? 'F' : '_';
+    }
+
+    if (field.hasMine) 
+    {
+        return 'x';
+    }
+
+    int adjacentMines = countMines(row, col);
+    if (adjacentMines == 0) 
+    {
+        return ' ';
+    }
+    return static_cast<char>('0' + adjacentMines);
 }
 
 void MinesweeperBoard::clearBoard() 
@@ -238,4 +314,31 @@ void MinesweeperBoard::plantMines(LEVEL level)
         }           
     }
     
+}
+
+void MinesweeperBoard::MoveMineRandomly(int row, int col) 
+{
+    if (!board[row][col].hasMine) 
+    {
+        return; // No mine to move
+    }
+
+    board[row][col].hasMine = false; // Remove the mine from the current position
+
+    auto randomCoordinate = [](int max) -> int 
+    {
+        std::random_device rd;  
+        std::mt19937 gen(rd()); 
+        std::uniform_int_distribution<int> dist(0, max - 1); 
+        return dist(gen);
+    };
+
+    int newRow, newCol;
+    do 
+    {
+        newRow = randomCoordinate(height);
+        newCol = randomCoordinate(width);
+    } while (board[newRow][newCol].hasMine || (newRow == row && newCol == col)); // Ensure we don't place a mine on an already mined field or the same field
+
+    board[newRow][newCol].hasMine = true; // Place the mine in the new position
 }

@@ -34,8 +34,15 @@ class MinesweeperBoard
     Field board[100][100];
     void clearBoard();
     void plantMines(LEVEL level);
+    void MoveMineRandomly(int row, int col);
     int mineCount;
+    GameState gameState;
+    int actionCount = 0;
+    LEVEL currentLevel;
+    
+
 public:
+
     MinesweeperBoard();
     MinesweeperBoard(int width, int height, LEVEL level);
     
@@ -49,9 +56,11 @@ public:
     bool isRevealed(int row, int col) const;
 
     GameState getGameState() const;
-
+    
     char getFieldInfo(int row, int col) const;
 
+    bool isValidPosition(int row, int col) const; 
+    
     void debug_display() const;
 };
 
