@@ -43,6 +43,12 @@ int MinesweeperBoard::getMineCount() const
     return mineCount;
 }
 
+bool MinesweeperBoard::hasWon() const 
+{
+    return (width * height - mineCount) == revealedFields;
+}
+
+
 int MinesweeperBoard::countMines(int row, int col) const 
 {
     //count mines in the 8 surrounding fields
@@ -98,16 +104,17 @@ void MinesweeperBoard::revealField(int row, int col)
         {
             actionCount++;
             board[row][col].isRevealed = true;
+            revealedFields++;
             if (board[row][col].hasMine && actionCount == 1 && currentLevel != LEVEL::DEBUG) 
             {
                 //if first move reveals a mine, move the mine to a random location
                 MoveMineRandomly(row, col);
-                return;
+                
             }
             if (board[row][col].hasMine) 
             {
                 gameState = GameState::FINISHED_LOSS;
-                return;
+                
             }
             if (countMines(row, col) == 0) 
             {
@@ -127,8 +134,13 @@ void MinesweeperBoard::revealField(int row, int col)
                     }
                 }
             }
+            if (hasWon()) 
+            {
+                gameState = GameState::FINISHED_WON;
+            }
+
         }
-       
+        
     }
 }
 
