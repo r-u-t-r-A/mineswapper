@@ -4,7 +4,8 @@
 
 int main()
 {
-    MinesweeperBoard board (10, 10, LEVEL::EASY);
+    MinesweeperBoard board (5, 5, LEVEL::EASY);
+    board.debug_display();
     MSBoardTextView view ( board );
     MSTextController ctrl ( board, view );
 
