@@ -3,7 +3,7 @@ project(Mineswapper LANGUAGES CXX)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
-add_executable(main src/main.cpp src/board.cpp src/board.h src/TextView.cpp src/TextView.h)
+add_executable(main src/main.cpp src/board.cpp src/board.h src/TextView.cpp src/TextView.h src/TextController.cpp src/TextController.h)
 target_compile_features(main PRIVATE cxx_std_17)
 
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT main)
