@@ -98,7 +98,7 @@ void MinesweeperBoard::revealField(int row, int col)
         {
             actionCount++;
             board[row][col].isRevealed = true;
-            if (board[row][col].hasMine && actionCount == 0 && currentLevel != LEVEL::DEBUG) 
+            if (board[row][col].hasMine && actionCount == 1 && currentLevel != LEVEL::DEBUG) 
             {
                 //if first move reveals a mine, move the mine to a random location
                 MoveMineRandomly(row, col);
