@@ -20,6 +20,6 @@ int main() {
     MSSFMLView sfmlView(board);
 
     //textController.play();
-    sfmlView.display(true);
+    sfmlView.display(false);
     return 0;
 }

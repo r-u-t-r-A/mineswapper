@@ -8,6 +8,7 @@ MSSFMLView::MSSFMLView(MinesweeperBoard& b) : board(b)
 const void MSSFMLView::display(const bool& debug) 
 {
     sf::RenderWindow window(sf::VideoMode({640, 640}), "Minesweeper");
+    window.setFramerateLimit(60);
 
     float totalWidth = 128.f * board.getWidth();
     float totalHeight = 128.f * board.getHeight();
@@ -18,8 +19,9 @@ const void MSSFMLView::display(const bool& debug)
 
     // Load the textures
     sf::Texture texture;
-    if (!texture.loadFromFile("../../src/assets/mineswaper_assets.png")) {
-        std::cerr << "Failed to load the fucking texture!" << std::endl;
+    if (!texture.loadFromFile("src/assets/mineswaper_assets.png")) 
+    {
+        std::cerr << "Failed to load the texture!" << std::endl;
         return;
     }
 
@@ -27,15 +29,17 @@ const void MSSFMLView::display(const bool& debug)
     std::optional<sf::Sprite> grid[board.getHeight()][board.getWidth()];
     
     //SFML 3 Modern Event Loop
-    while (window.isOpen()) {
-        
-
-        while (const std::optional event = window.pollEvent()) {
-            if (event->is<sf::Event::Closed>()) {
+    while (window.isOpen()) 
+    {
+        while (const std::optional event = window.pollEvent()) 
+        {
+            if (event->is<sf::Event::Closed>()) 
+            {
                 window.close();
             } 
             // Handle window resizing to lock the visual proportions
-            else if (const auto* resized = event->getIf<sf::Event::Resized>()) {
+            else if (const auto* resized = event->getIf<sf::Event::Resized>()) 
+            {
                 float windowRatio = static_cast<float>(resized->size.x) / static_cast<float>(resized->size.y);
                 float viewRatio = board.getWidth() / static_cast<float>(board.getHeight());
                 
@@ -44,11 +48,13 @@ const void MSSFMLView::display(const bool& debug)
                 float posX = 0.f;
                 float posY = 0.f;
 
-                if (windowRatio >= viewRatio) {
+                if (windowRatio >= viewRatio) 
+                {
                     // Window is wider than our target ratio (Pillarbox: black bars on left/right)
                     sizeX = viewRatio / windowRatio;
                     posX = (1.f - sizeX) / 2.f;
-                } else {
+                } else 
+                {
                     // Window is taller than our target ratio (Letterbox: black bars on top/bottom)
                     sizeY = windowRatio / viewRatio;
                     posY = (1.f - sizeY) / 2.f;
@@ -63,10 +69,13 @@ const void MSSFMLView::display(const bool& debug)
         window.clear(sf::Color::Black);
         
         // Draw the grid based on the current state of the board
-        for (int i = 0; i < board.getHeight(); ++i) {
-            for (int j = 0; j < board.getWidth(); ++j) {
+        for (int i = 0; i < board.getHeight(); ++i) 
+        {
+            for (int j = 0; j < board.getWidth(); ++j) 
+            {
                 grid[i][j] = sf::Sprite(texture);
-                switch (board.getFieldInfo(i, j)) {
+                switch (board.getFieldInfo(i, j)) 
+                {
                     case 'x':
                         fieldRevealMineTexture;
                         break;
@@ -103,9 +112,9 @@ const void MSSFMLView::display(const bool& debug)
                     default:
                         fieldHiddenTexture;
                     
-                    if (board.hasMine(i, j) && debug) {
-                            
-                            grid[i][j]->setColor(sf::Color(255, 0, 0)); // Red tint for mines
+                    if (board.hasMine(i, j) && debug) 
+                    {  
+                        grid[i][j]->setColor(sf::Color(255, 0, 0)); // Red tint for mines
                     }
                       
                 }
