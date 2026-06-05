@@ -39,7 +39,7 @@ class MinesweeperBoard
     GameState gameState;
     int actionCount = 0;
     LEVEL currentLevel;
-    
+    int revealedFields = 0;
 
 public:
 
@@ -51,9 +51,11 @@ public:
     int getMineCount() const;
     int countMines(int row, int col) const;
     bool hasFlag(int row, int col) const;
+    bool hasMine(int row, int col) const; 
     void toggleFlag(int row, int col);
     void revealField(int row, int col);
     bool isRevealed(int row, int col) const;
+    bool hasWon() const;
 
     GameState getGameState() const;
     
