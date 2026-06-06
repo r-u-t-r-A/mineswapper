@@ -4,8 +4,10 @@ MSSFMLView::MSSFMLView(MinesweeperBoard& b) : board(b)
 {
     float totalWidth = 128.f * board.getWidth();
     float totalHeight = 128.f * board.getHeight();
+    
     sf::ContextSettings settings;
     settings.antiAliasingLevel = 16;
+    
     window.create(sf::VideoMode({640, 640}), "Minesweeper", sf::State::Windowed, settings);
     window.setFramerateLimit(60);
     if (!winLossFont.openFromFile("/home/ruter/Documents/mineswaper/src/assets/villa.ttf")) {
