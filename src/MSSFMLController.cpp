@@ -63,9 +63,8 @@ void MSSFMLController::play(bool debug)
                     // check if they actually clicked inside the board area
                     if (clickedCol >= 0 && clickedCol < board.getWidth() && clickedRow >= 0 && clickedRow < board.getHeight()) 
                     {
-                        std::cout << "Left clicked tile at Row: " << clickedRow << ", Col: " << clickedCol << "\n";
+                        //std::cout << "Left clicked tile at Row: " << clickedRow << ", Col: " << clickedCol << "\n";
                         board.revealField(clickedRow, clickedCol);
-                        
                     }
                 }
                 // Handle right clicks for flags
@@ -77,7 +76,7 @@ void MSSFMLController::play(bool debug)
 
                     if (clickedCol >= 0 && clickedCol < board.getWidth() && clickedRow >= 0 && clickedRow < board.getHeight()) 
                     {
-                        std::cout << "Right clicked tile at Row: " << clickedRow << ", Col: " << clickedCol << "\n";
+                        //std::cout << "Right clicked tile at Row: " << clickedRow << ", Col: " << clickedCol << "\n";
                         board.toggleFlag(clickedRow, clickedCol);
                     }
                 }
