@@ -3,13 +3,15 @@
 #include "board.h"
 #include "MSSFMLView.h"
 
+class MSSFMLController 
+{
+    MinesweeperBoard& board;
+    MSSFMLView& view;
 
-class MSSFMLController {
-    MinesweeperBoard &board;
-    MSSFMLView &view;
-public:
+    public:
+
     MSSFMLController(MinesweeperBoard& board, MSSFMLView& view);
-    void play();
+    void play(bool debug);
 };
 
 #endif

@@ -1,13 +1,16 @@
 #include "MSSFMLController.h"
 
-MSSFMLController::MSSFMLController(MinesweeperBoard& b, MSSFMLView& v) : board(b), view(v)  
+MSSFMLController::MSSFMLController(MinesweeperBoard& b, MSSFMLView& v) :board(b), view(v) 
 {
-
+//constructor
 }
 
-void MSSFMLController::play() {
-
-
+void MSSFMLController::play(bool debug) 
+{
+    sf::RenderWindow& window = view.getWindow();
+    sf::View& underView = view.getView();
+    while (window.isOpen()) 
+    {
         while (const std::optional event = window.pollEvent()) 
         {
             if (event->is<sf::Event::Closed>()) 
@@ -38,12 +41,13 @@ void MSSFMLController::play() {
                 }
 
                 // Update the view's viewport to maintain the proportion without stretching
-                view.setViewport(sf::FloatRect({posX, posY}, {sizeX, sizeY}));
-                window.setView(view);
+                underView.setViewport(sf::FloatRect({posX, posY}, {sizeX, sizeY}));
+                window.setView(underView);
             } 
             else if (const auto* mouseEvent = event->getIf<sf::Event::MouseButtonPressed>()) 
             {
-                if (mouseEvent->button == sf::Mouse::Button::Left) {
+                if (mouseEvent->button == sf::Mouse::Button::Left) 
+                {
                     
                     //Get the physical pixel coordinates of the mouse on the window screen
                     sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
@@ -52,34 +56,34 @@ void MSSFMLController::play() {
                     sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
 
                     // Calculate which grid index those coordinates belong to
-                    int clickedCol = static_cast<int>(worldPos.x / frameWidth);
-                    int clickedRow = static_cast<int>(worldPos.y / frameHeight);
+                    int clickedCol = static_cast<int>(worldPos.x / view.frameWidth);
+                    int clickedRow = static_cast<int>(worldPos.y / view.frameHeight);
 
                     // Safety check: Make sure they actually clicked inside the board area
                     // (and not in the black bars off to the side)
-                    if (clickedCol >= 0 && clickedCol < board.getWidth() &&
-                        clickedRow >= 0 && clickedRow < board.getHeight()) {
-                        
+                    if (clickedCol >= 0 && clickedCol < board.getWidth() && clickedRow >= 0 && clickedRow < board.getHeight()) 
+                    {
                         std::cout << "Left clicked tile at Row: " << clickedRow << ", Col: " << clickedCol << "\n";
                         board.revealField(clickedRow, clickedCol);
                         
                     }
                 }
-                
                 // Handle right clicks for flags
-                else if (mouseEvent->button == sf::Mouse::Button::Right) {
+                else if (mouseEvent->button == sf::Mouse::Button::Right) 
+                {
                     sf::Vector2f worldPos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
-                    int clickedCol = static_cast<int>(worldPos.x / frameWidth);
-                    int clickedRow = static_cast<int>(worldPos.y / frameHeight);
+                    int clickedCol = static_cast<int>(worldPos.x / view.frameWidth);
+                    int clickedRow = static_cast<int>(worldPos.y / view.frameHeight);
 
-                    if (clickedCol >= 0 && clickedCol < board.getWidth() &&
-                        clickedRow >= 0 && clickedRow < board.getHeight()) {
-                        
+                    if (clickedCol >= 0 && clickedCol < board.getWidth() && clickedRow >= 0 && clickedRow < board.getHeight()) 
+                    {
                         std::cout << "Right clicked tile at Row: " << clickedRow << ", Col: " << clickedCol << "\n";
                         board.toggleFlag(clickedRow, clickedCol);
                     }
                 }
             }
+
         }
-    
+        view.display(debug);
+    }
 }
