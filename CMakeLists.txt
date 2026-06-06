@@ -22,7 +22,9 @@ src/TextView.cpp
 src/TextController.h 
 src/TextController.cpp
 src/MSSFMLController.h
-src/MSSFMLController.cpp)
+src/MSSFMLController.cpp
+src/argumentsParser.h
+src/argumentsParser.cpp)
 target_compile_features(main PRIVATE cxx_std_17)
 target_link_libraries(main PRIVATE SFML::Graphics)
 

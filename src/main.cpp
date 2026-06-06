@@ -1,15 +1,9 @@
-#include "board.h"
-#include "TextView.h"
-#include "TextController.h"
-#include "MSSFMLView.h"
-#include <SFML/Main.hpp>
-#include "MSSFMLController.h"
+#include "argumentsParser.h"
 
-int main() 
+int main(int arg_count, char* arg_val[]) 
 {
-    MinesweeperBoard board(10, 10, LEVEL::EASY);
-    MSSFMLView view(board);
-    MSSFMLController ctrl(board, view);
-    ctrl.play(false);
+    ArgumentParser parser;
+    parser.parseArguments(arg_count, arg_val);
+    parser.run();
     return 0;  
 }
