@@ -9,7 +9,6 @@ class MSSFMLController
     MSSFMLView& view;
 
     public:
-
     MSSFMLController(MinesweeperBoard& board, MSSFMLView& view);
     void play(bool debug);
 };

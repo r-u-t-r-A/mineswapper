@@ -8,7 +8,7 @@ MSSFMLController::MSSFMLController(MinesweeperBoard& b, MSSFMLView& v) :board(b)
 void MSSFMLController::play(bool debug) 
 {
     sf::RenderWindow& window = view.getWindow();
-    sf::View& underView = view.getView();
+    sf::View& underView = view.getViewPort();
     while (window.isOpen()) 
     {
         while (const std::optional event = window.pollEvent()) 
@@ -30,17 +30,18 @@ void MSSFMLController::play(bool debug)
 
                 if (windowRatio >= viewRatio) 
                 {
-                    // Window is wider than our target ratio (Pillarbox: black bars on left/right)
+                    // Window is wider than target ratio (Pillarbox)
                     sizeX = viewRatio / windowRatio;
                     posX = (1.f - sizeX) / 2.f;
-                } else 
+                } 
+                else 
                 {
-                    // Window is taller than our target ratio (Letterbox: black bars on top/bottom)
+                    // Window is taller than target ratio (Letterbox)
                     sizeY = windowRatio / viewRatio;
                     posY = (1.f - sizeY) / 2.f;
                 }
 
-                // Update the view's viewport to maintain the proportion without stretching
+                // Update the view's viewport to maintain the proportion
                 underView.setViewport(sf::FloatRect({posX, posY}, {sizeX, sizeY}));
                 window.setView(underView);
             } 
@@ -52,15 +53,14 @@ void MSSFMLController::play(bool debug)
                     //Get the physical pixel coordinates of the mouse on the window screen
                     sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
 
-                    // Convert those screen pixels into your game's world coordinates
+                    // Convert those screen pixels into world coordinates
                     sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
 
                     // Calculate which grid index those coordinates belong to
                     int clickedCol = static_cast<int>(worldPos.x / view.frameWidth);
                     int clickedRow = static_cast<int>(worldPos.y / view.frameHeight);
 
-                    // Safety check: Make sure they actually clicked inside the board area
-                    // (and not in the black bars off to the side)
+                    // check if they actually clicked inside the board area
                     if (clickedCol >= 0 && clickedCol < board.getWidth() && clickedRow >= 0 && clickedRow < board.getHeight()) 
                     {
                         std::cout << "Left clicked tile at Row: " << clickedRow << ", Col: " << clickedCol << "\n";
