@@ -4,8 +4,9 @@ MSSFMLView::MSSFMLView(MinesweeperBoard& b) : board(b)
 {
     float totalWidth = 128.f * board.getWidth();
     float totalHeight = 128.f * board.getHeight();
-   
-    window.create(sf::VideoMode({640, 640}), "Minesweeper");
+    sf::ContextSettings settings;
+    settings.antiAliasingLevel = 16;
+    window.create(sf::VideoMode({640, 640}), "Minesweeper", sf::State::Windowed, settings);
     window.setFramerateLimit(60);
     if (!winLossFont.openFromFile("/home/ruter/Documents/mineswaper/src/assets/villa.ttf")) {
         std::cerr << "Failed to load font!\n";
@@ -43,7 +44,7 @@ const void MSSFMLView::display(const bool debug)
     // Create the sprites for the grid
     std::optional<sf::Sprite> grid[board.getHeight()][board.getWidth()];
     
-    window.clear(sf::Color::Black);
+    window.clear(sf::Color(34, 33, 37));
         
     for (int i = 0; i < board.getHeight(); ++i) 
     {
