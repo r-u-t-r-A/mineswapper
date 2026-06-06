@@ -154,6 +154,15 @@ GameState MinesweeperBoard::getGameState() const
    return gameState;
 }
 
+bool MinesweeperBoard::hasMine(int row, int col) const 
+{
+    if (isValidPosition(row, col)) 
+    {
+        return board[row][col].hasMine;
+    }
+    return false; // Out of bounds
+}
+
 char MinesweeperBoard::getFieldInfo(int row, int col) const 
 {
     if (!isValidPosition(row, col)) 
@@ -177,7 +186,7 @@ char MinesweeperBoard::getFieldInfo(int row, int col) const
     {
         return ' ';
     }
-    return static_cast<char>('0' + adjacentMines);
+    return static_cast<char>(adjacentMines + '0'); // Convert count to character
 }
 
 void MinesweeperBoard::clearBoard() 
