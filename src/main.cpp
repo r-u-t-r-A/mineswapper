@@ -1,13 +1,15 @@
 #include "board.h"
 #include "TextView.h"
 #include "TextController.h"
+#include "MSSFMLView.h"
+#include <SFML/Main.hpp>
+#include "MSSFMLController.h"
 
-int main()
+int main() 
 {
-    MinesweeperBoard board (5, 5, LEVEL::EASY);
-    board.debug_display();
-    MSBoardTextView view ( board );
-    MSTextController ctrl ( board, view );
-
-    ctrl.play();
+    MinesweeperBoard board(10, 10, LEVEL::EASY);
+    MSSFMLView view(board);
+    MSSFMLController ctrl(board, view);
+    ctrl.play(false);
+    return 0;  
 }
