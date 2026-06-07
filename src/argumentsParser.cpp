@@ -60,7 +60,7 @@ void ArgumentParser::printHelp()
     std::cout << "5. --medium - sets medium game level" << std::endl;
     std::cout << "6. --hard - sets hard game level" << std::endl;
     std::cout << "7. --level-debug - sets game level to debug" << std::endl;
-    std::cout << "7. --debug - enables debug displays" << std::endl;
+    std::cout << "8. --debug - enables debug displays" << std::endl;
 
 }
 
