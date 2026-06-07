@@ -297,21 +297,26 @@ void MinesweeperBoard::plantMines(LEVEL level)
     }
     if (debug_flag)
     {
-       for (int i = 0; i < height && i < width; ++i)
-       {
-        board[i][i].hasMine = true; // Diagonal mines
-       }
-       for (int j = 0; j < width; ++j)
-       {
-        board[0][j].hasMine = true; // Top row mines
-       }
-       for (int l = 0; l < height; ++l)
-       {
-         if (l % 2 == 0)
-         {
-            board[l][0].hasMine = true; // Every second column mines
-         }
-       }
+        for (int i = 0; i < height && i < width; ++i)
+        {
+            mineCount++;
+            board[i][i].hasMine = true; // Diagonal mines
+        }
+        for (int j = 0; j < width; ++j)
+        {
+            mineCount++;
+            board[0][j].hasMine = true; // Top row mines
+        }
+        for (int l = 0; l < height; ++l)
+        {
+            if (l % 2 == 0)
+            {
+                mineCount++;
+                board[l][0].hasMine = true; // Every second column mines
+            }
+        }
+        mineCount -= 2; // the code "places" mine at (0,0) three times
+
     } 
     else 
     {
