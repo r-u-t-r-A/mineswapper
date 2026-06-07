@@ -25,6 +25,7 @@ To run the game from root of repository run this command:
 
 Game is configured using arguments:
 
+     --help - display description of all arguments
      --no-gui - runs the game in cli mode
      --width WIDTH - define a custom width of the grid(range: 5 - 100)
      --height HEIGHT - define a custm height of the grid(range: 5 - 100)
