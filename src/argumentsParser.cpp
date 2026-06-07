@@ -42,6 +42,10 @@ void ArgumentParser::parseArguments(int count, char* arguments[])
         {
             gamelevel = LEVEL::HARD;
         }
+        if (arg == "--level-debug") 
+        {
+            gamelevel = LEVEL::DEBUG;
+        }
     }
 }
 
@@ -55,6 +59,7 @@ void ArgumentParser::printHelp()
     std::cout << "4. --easy - sets easy game level" << std::endl;
     std::cout << "5. --medium - sets medium game level" << std::endl;
     std::cout << "6. --hard - sets hard game level" << std::endl;
+    std::cout << "7. --level-debug - sets game level to debug" << std::endl;
     std::cout << "7. --debug - enables debug displays" << std::endl;
 
 }
@@ -71,6 +76,7 @@ void ArgumentParser::run()
     } 
     else 
     { 
+        if (debug) board.debug_display();
         MSBoardTextView view(board);
         MSTextController ctrl(board, view);
         ctrl.play();
