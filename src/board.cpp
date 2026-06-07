@@ -112,7 +112,8 @@ void MinesweeperBoard::revealField(int row, int col)
                 
             }
             if (board[row][col].hasMine) 
-            {
+            {   
+                revealedFields = 0; //prevents displaying won message if user had one empty field to reveal
                 gameState = GameState::FINISHED_LOSS;
                 
             }
