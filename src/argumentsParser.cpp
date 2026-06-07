@@ -7,8 +7,13 @@ ArgumentParser::ArgumentParser()
 
 void ArgumentParser::parseArguments(int count, char* arguments[]) 
 { 
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) 
+    {
         std::string arg = std::string(arguments[i]); 
+        if (arg == "--help")
+        {
+           printHelp();
+        }
         if (arg == "--no-gui") 
         {
             gui = false;
@@ -37,18 +42,35 @@ void ArgumentParser::parseArguments(int count, char* arguments[])
         {
             gamelevel = LEVEL::HARD;
         }
-
     }
 }
 
-void ArgumentParser::run() {
+void ArgumentParser::printHelp() 
+{
+    std::cout << "Mineswepeer by Artur Kuc" << std::endl;
+    std::cout << "Command line arguments:" << std::endl;
+    std::cout << "1. --no-gui - runs the game in cli mode" << std::endl;
+    std::cout << "2. --width WIDTH - define a custom width of the grid(range: 5 - 100)" << std::endl;
+    std::cout << "3. --height HEIGHT - define a custm height of the grid(range: 5 - 100)" << std::endl;
+    std::cout << "4. --easy - sets easy game level" << std::endl;
+    std::cout << "5. --medium - sets medium game level" << std::endl;
+    std::cout << "6. --hard - sets hard game level" << std::endl;
+    std::cout << "7. --debug - enables debug displays" << std::endl;
+
+}
+
+void ArgumentParser::run() 
+{
     MinesweeperBoard board(board_width, board_height, gamelevel);
 
-    if (gui) {
+    if (gui) 
+    {
         MSSFMLView view(board);
         MSSFMLController ctrl(board, view);
         ctrl.play(debug);
-    } else { 
+    } 
+    else 
+    { 
         MSBoardTextView view(board);
         MSTextController ctrl(board, view);
         ctrl.play();

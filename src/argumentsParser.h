@@ -8,12 +8,14 @@
 #include "MSSFMLController.h"
 #include <string>
 
-class ArgumentParser {
+class ArgumentParser 
+{
     int board_width = 10;
     int board_height = 10;
     LEVEL gamelevel = LEVEL::EASY;
     bool debug = false;
     bool gui = true;
+    void printHelp();
 public:
     ArgumentParser();
     void parseArguments(int count, char* arguments[]);
