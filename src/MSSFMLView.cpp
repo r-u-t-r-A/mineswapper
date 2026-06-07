@@ -10,7 +10,7 @@ MSSFMLView::MSSFMLView(MinesweeperBoard& b) : board(b)
     
     window.create(sf::VideoMode({640, 640}), "Minesweeper", sf::State::Windowed, settings);
     window.setFramerateLimit(60);
-    if (!winLossFont.openFromFile("/home/ruter/Documents/mineswaper/src/assets/villa.ttf")) {
+    if (!winLossFont.openFromFile("src/assets/villa.ttf")) {
         std::cerr << "Failed to load font!\n";
     }
     //prepare texts
@@ -26,7 +26,7 @@ MSSFMLView::MSSFMLView(MinesweeperBoard& b) : board(b)
     winText->setPosition({(totalWidth / 2.f) - 250, (totalHeight / 2.f) - 75});
     lossText->setPosition({(totalWidth / 2.f) - 320, (totalHeight / 2.f) - 75});
     //Load the textures
-    if (!fieldTexture.loadFromFile("/home/ruter/Documents/mineswaper/src/assets/mineswaper_assets.png")) 
+    if (!fieldTexture.loadFromFile("src/assets/mineswaper_assets.png")) 
     {
         std::cerr << "Failed to load the texture!" << std::endl;
         return;
