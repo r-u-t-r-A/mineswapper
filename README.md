@@ -19,9 +19,9 @@ cmake -B build
 
 cmake --build 
 
-To run the game from root of repository run this command:
+To run the game run this command inside the build/bin/ folder
 
-./build/bin/main
+./main
 
 Game is configured using arguments:
 
